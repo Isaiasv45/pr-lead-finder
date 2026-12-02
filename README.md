@@ -1,7 +1,7 @@
 # PR Lead Finder
 
 [![CI](https://github.com/Isaiasv45/pr-lead-finder/actions/workflows/ci.yml/badge.svg)](https://github.com/Isaiasv45/pr-lead-finder/actions/workflows/ci.yml)
-![Node](https://img.shields.io/badge/node-%E2%89%A520-339933?logo=node.js&logoColor=white)
+![Node](https://img.shields.io/badge/node-%E2%89%A522-339933?logo=node.js&logoColor=white)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 
 **A lead-generation pipeline for local web services.** It finds small businesses in Puerto Rico that have **no website**, ranks them by how reachable they are, and for each one generates a **personalized demo page**, a **phone-sized screenshot** and a **ready-to-send outreach message**, all tracked from a single dashboard.
@@ -69,7 +69,7 @@ See [`examples/`](examples) for two fictional businesses.
 
 ## Run it
 
-Requires Node.js 20+ and, for screenshots, Microsoft Edge (preinstalled on Windows).
+Requires Node.js 22+ and, for screenshots, Microsoft Edge (preinstalled on Windows).
 
 ```bash
 npm install
@@ -97,7 +97,7 @@ buscar.mjs             CLI: fetch → filter → score → generate → screensh
 lib.mjs                Pure helpers (phone parsing, opening-hours parser, scoring, round-robin)
 plantilla.html         Demo page template
 panel-plantilla.html   Dashboard template
-test/                  node:test unit tests (run in CI on Node 20, 22, 24)
+test/                  node:test unit tests (run in CI on Node 22 and 24)
 examples/              Demo pages for fictional businesses
 ```
 
