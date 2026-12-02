@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prospectos</title>
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#16181c;color:#e9eaec;font:15px/1.5 "Segoe UI",system-ui,sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:24px 16px 60px}
+h1{font-size:22px;margin:0 0 4px}
+.sub{color:#9ba1aa;margin:0 0 16px;font-size:14px}
+.tips{background:#22262c;border-left:3px solid #f08a3e;padding:12px 14px;border-radius:8px;font-size:14px;color:#c9cdd3;margin-bottom:16px}
+.tips b{color:#fff}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;align-items:center}
+.bar button{background:#22262c;color:#e9eaec;border:1px solid #363b42;border-radius:99px;padding:6px 14px;cursor:pointer;font:inherit;font-size:14px}
+.bar button.on{background:#f08a3e;border-color:#f08a3e;color:#16181c;font-weight:600}
+.bar .cnt{margin-left:auto;color:#9ba1aa;font-size:14px}
+.card{background:#1f2227;border:1px solid #2e3238;border-radius:12px;padding:14px 16px;margin-bottom:10px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px}
+.card.hecho{opacity:.55}
+.n{font-weight:700;font-size:17px}
+.meta{color:#9ba1aa;font-size:13px}
+.pts{font-size:12px;background:#2c3036;border-radius:6px;padding:2px 8px;color:#eda56a;margin-left:6px;font-weight:600}
+select{background:#22262c;color:#e9eaec;border:1px solid #363b42;border-radius:8px;padding:6px 8px;font:inherit;font-size:14px;align-self:start}
+.acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.acts a,.acts button{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:8px;background:#2c3036;color:#e9eaec;text-decoration:none;border:0;font:inherit;font-size:14px;cursor:pointer}
+.acts .wa{background:#25d366;color:#08311a;font-weight:600}
+.acts .paso{background:#3a2a1c;color:#f5b37a}
+.acts a:focus-visible,.acts button:focus-visible,select:focus-visible{outline:2px solid #f08a3e;outline-offset:2px}
+details{grid-column:1/-1;font-size:14px;color:#c9cdd3}
+summary{cursor:pointer;color:#9ba1aa}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#f08a3e;color:#16181c;padding:8px 16px;border-radius:8px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>{{TITULO}}</h1>
+  <p class="sub">Ordenados por puntos: más alto = más fácil de contactar y más completo.</p>
+  <div class="tips">
+    <b>Para cada negocio:</b> 1) <b>Verifica</b> en Google Maps que de verdad no tenga página (OpenStreetMap puede estar viejo). Si ya tiene, márcalo "No aplica".
+    2) Abre el <b>demo</b> y revisa que se vea bien. 3) Manda el <b>Mensaje 1</b> (solo texto, pide permiso) y márcalo <i>Contactado</i>.
+    4) Si dice que sí, manda el <b>Mensaje 2</b> con la <b>foto</b> adjunta. Si pregunta cuánto cuesta, usa <b>Precio</b>. Si dice que no, usa <b>"No, gracias"</b> y márcalo <i>No aplica</i>. <b>Máximo 15–20 por semana</b>, y si alguien dice que no, no insistas.
+  </div>
+  <div class="bar" id="filtros"></div>
+  <div id="lista"></div>
+</div>
+<div class="toast" id="toast">Mensaje copiado</div>
+<script>
+const L=/*DATOS*/[];
+const ESTADOS=['Nuevo','Contactado','Respondió','Cliente','No aplica'];
+const KEY='prospectos-estado';
+const est=JSON.parse(localStorage.getItem(KEY)||'{}');
+let filtro='Todos';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bonito=n=>`(${n.slice(1,4)}) ${n.slice(4,7)}-${n.slice(7)}`;
+function pintar(){
+  const f=document.getElementById('filtros');
+  const cuenta=e=>L.filter(l=>(est[l.id]||'Nuevo')===e).length;
+  f.innerHTML=['Todos',...ESTADOS].map(e=>`<button class="${e===filtro?'on':''}" data-f="${e}">${e}${e==='Todos'?'':' ('+cuenta(e)+')'}</button>`).join('')+`<span class="cnt">${L.length} prospectos</span>`;
+  const vis=L.filter(l=>filtro==='Todos'||(est[l.id]||'Nuevo')===filtro);
+  document.getElementById('lista').innerHTML=vis.map(l=>{
+    const e=est[l.id]||'Nuevo';
+    return `<div class="card ${e==='No aplica'||e==='Cliente'?'hecho':''}">
+      <div><span class="n">${esc(l.n)}</span><span class="pts">${l.p} pts</span>
+      <div class="meta">${esc(l.r)}${l.pu?' · '+esc(l.pu):''}${l.t?' · '+bonito(l.t):''}${l.s?' · tiene redes':''}</div></div>
+      <select data-id="${esc(l.id)}" aria-label="Estado de ${esc(l.n)}">${ESTADOS.map(x=>`<option ${x===e?'selected':''}>${x}</option>`).join('')}</select>
+      <div class="acts">
+        <a class="paso" href="${esc(l.v)}" target="_blank" rel="noopener">1. Verificar en Maps</a>
+        <a href="demos/${encodeURIComponent(l.id)}.html" target="_blank">2. Ver demo</a>
+        ${l.f?`<a href="fotos/${encodeURIComponent(l.id)}.png" target="_blank">Foto</a>`:''}
+        <button data-copy="${esc(l.id)}" data-k="m1">3. Mensaje 1</button>
+        ${l.t?`<a class="wa" href="https://wa.me/${l.t}?text=${encodeURIComponent(l.m1)}" target="_blank" rel="noopener">WhatsApp con mensaje 1</a>`:''}
+        <button data-copy="${esc(l.id)}" data-k="m2">4. Mensaje 2 (+ foto)</button>
+        <button data-copy="${esc(l.id)}" data-k="pr">Precio</button>
+        <button data-copy="${esc(l.id)}" data-k="no">No, gracias</button>
+        ${l.s?`<a href="${esc(l.s)}" target="_blank" rel="noopener">Facebook / IG</a>`:''}
+      </div>
+      <details><summary>Ver mensajes</summary><p><b>1:</b> ${esc(l.m1).replace(/\n/g,'<br>')}</p><p><b>2:</b> ${esc(l.m2)}</p><p><b>Precio:</b> ${esc(l.pr)}</p></details>
+    </div>`}).join('')||'<p class="sub">Nada en este estado.</p>';
+}
+document.addEventListener('click',e=>{
+  const fb=e.target.closest('[data-f]');if(fb){filtro=fb.dataset.f;pintar();return}
+  const cb=e.target.closest('[data-copy]');if(cb){const l=L.find(x=>x.id===cb.dataset.copy);navigator.clipboard.writeText(l[cb.dataset.k]).then(()=>{const t=document.getElementById('toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1400)})}
+});
+document.addEventListener('change',e=>{if(e.target.dataset.id){est[e.target.dataset.id]=e.target.value;localStorage.setItem(KEY,JSON.stringify(est));pintar()}});
+pintar();
+</script>
+</body>
+</html>

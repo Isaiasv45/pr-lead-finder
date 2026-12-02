@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barbería Brisas del Norte</title>
+<script>
+/* =====================================================================
+   CAMBIA SOLO ESTE BLOQUE PARA HACER LA PÁGINA DE OTRO NEGOCIO.
+   ===================================================================== */
+const NEGOCIO = {
+  nombre: 'Barbería Brisas del Norte',
+  tipo: 'barberia',                        // 'barberia' = citas, 'comida' = pedidos
+  lema: 'Recortes limpios, cero espera. Reserva por WhatsApp en 30 segundos.',
+  pueblo: 'Isabela, PR',
+  direccion: 'Carr. 2 km 113.4, Isabela, PR 00662',
+  mapa: 'https://maps.google.com/?q=Isabela+Puerto+Rico',
+  whatsapp: '17875550142',                 // solo números, con 1 + área
+  telefono: '(787) 555-0142',
+  instagram: 'https://instagram.com/',
+  horario: { 0: null, 1: null, 2: ['09:00','19:00'], 3: ['09:00','19:00'], 4: ['09:00','19:00'], 5: ['09:00','20:00'], 6: ['08:00','16:00'] },
+  servicios: [
+    { n: 'Recorte clásico', d: 'Tijera o máquina, lavado incluido', p: 15, min: 30 },
+    { n: 'Fade + diseño', d: 'Degradado con línea o diseño a mano', p: 20, min: 45 },
+    { n: 'Barba completa', d: 'Perfilado con navaja y toalla caliente', p: 12, min: 25 },
+    { n: 'Recorte + barba', d: 'El combo de siempre', p: 25, min: 60 },
+    { n: 'Niños (hasta 12)', d: 'Paciencia incluida', p: 12, min: 30 }
+  ],
+  tema: { fondo: '#0f2a2e', tinta: '#f3f1ec', acento: '#e63b2e', suave: '#17393e', fuenteTitulo: 'Big Shoulders Display', fuenteTexto: 'Inter' }
+};
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link id="fonts" rel="stylesheet" href="">
+<style>
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--fondo);color:var(--tinta);font:16px/1.55 var(--ft),system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3{font-family:var(--fh),var(--ft),sans-serif;margin:0;line-height:1.02;letter-spacing:-.01em}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(5vw,16px)}
+.demo{background:var(--acento);color:#fff;text-align:center;font-size:13px;padding:6px 12px}
+header{padding:20px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-family:var(--fh),sans-serif;font-size:22px;font-weight:800;text-decoration:none}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:14px;padding:6px 12px;border-radius:99px;background:var(--suave)}
+.status i{width:9px;height:9px;border-radius:50%;background:#9aa;display:block}
+.status.on i{background:#3ddc84;box-shadow:0 0 0 4px rgba(61,220,132,.2)}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(12px,3vw,40px) 0 clamp(32px,5vw,64px)}
+.hero h1{font-size:clamp(48px,9vw,112px);font-weight:800;text-transform:none}
+.hero p{font-size:clamp(17px,2vw,20px);opacity:.85;max-width:34ch;margin:16px 0 24px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:10px;font-weight:600;text-decoration:none;border:2px solid var(--tinta);background:transparent;color:var(--tinta);cursor:pointer;font-size:16px}
+.btn.main{background:var(--acento);border-color:var(--acento);color:#fff}
+.btn:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--acento);outline-offset:2px}
+.art{aspect-ratio:1/1;max-height:440px;width:100%}
+section{padding:clamp(32px,5vw,64px) 0;border-top:1px solid color-mix(in srgb,var(--tinta) 14%,transparent)}
+h2{font-size:clamp(32px,5vw,52px);font-weight:800;margin-bottom:20px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:14px 0;border-bottom:1px solid color-mix(in srgb,var(--tinta) 14%,transparent)}
+.item b{font-size:18px}
+.item small{opacity:.7;grid-column:1}
+.price{font-family:var(--fh),sans-serif;font-size:26px;font-weight:800;color:var(--acento);white-space:nowrap;grid-row:1/3;grid-column:2;align-self:center}
+.panel{background:var(--suave);border-radius:14px;padding:20px}
+label{display:block;font-size:14px;margin:12px 0 6px;opacity:.85}
+select,input{width:100%;min-height:48px;font:inherit;font-size:16px;padding:0 12px;border-radius:10px;border:1px solid color-mix(in srgb,var(--tinta) 30%,transparent);background:var(--fondo);color:var(--tinta)}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:40px;height:40px;border-radius:8px;border:1px solid color-mix(in srgb,var(--tinta) 30%,transparent);background:var(--fondo);color:var(--tinta);font-size:20px;cursor:pointer}
+.qty span{min-width:22px;text-align:center;font-weight:700}
+.total{display:flex;justify-content:space-between;font-size:20px;font-weight:700;margin:16px 0}
+.hours{width:100%;border-collapse:collapse}
+.hours td{padding:9px 0;border-bottom:1px solid color-mix(in srgb,var(--tinta) 14%,transparent)}
+.hours td:last-child{text-align:right;white-space:nowrap}
+.hours tr.today td{color:var(--acento);font-weight:700}
+footer{padding:28px 0;font-size:14px;opacity:.75}
+.bar{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:10px max(16px,env(safe-area-inset-left));background:color-mix(in srgb,var(--fondo) 92%,#000);border-top:1px solid color-mix(in srgb,var(--tinta) 18%,transparent);z-index:5}
+.bar a{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:10px;font-weight:600;text-decoration:none;background:var(--suave);font-size:15px}
+.bar a.wa{background:#25d366;color:#08311a}
+@media(max-width:760px){.hero,.grid2{grid-template-columns:minmax(0,1fr)}.art{max-height:300px;order:-1}}
+@media(prefers-reduced-motion:no-preference){.pole{animation:spin 3s linear infinite}}
+@keyframes spin{to{background-position:0 56px}}
+</style>
+</head>
+<body>
+<div class="demo">Demo de ejemplo: negocio ficticio, hecho por Isaias Velazquez</div>
+<div class="wrap">
+  <header>
+    <a class="logo" id="logo" href="#"></a>
+    <span class="status" id="status"><i></i><span></span></span>
+  </header>
+  <div class="hero">
+    <div>
+      <h1 id="h1"></h1>
+      <p id="lema"></p>
+      <div class="btns">
+        <a class="btn main" href="#accion" id="cta"></a>
+        <a class="btn" id="dirBtn" target="_blank" rel="noopener">Cómo llegar</a>
+      </div>
+    </div>
+    <div class="art" id="art" aria-hidden="true"></div>
+  </div>
+
+  <section>
+    <div class="grid2">
+      <div>
+        <h2 id="listTitle"></h2>
+        <div id="lista"></div>
+      </div>
+      <div id="accion">
+        <h2 id="accTitle"></h2>
+        <form class="panel" id="form"></form>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="grid2">
+      <div>
+        <h2>Horario</h2>
+        <table class="hours"><tbody id="horas"></tbody></table>
+      </div>
+      <div>
+        <h2>Dónde estamos</h2>
+        <p id="dir" style="font-size:18px"></p>
+        <p><a class="btn" id="dirBtn2" target="_blank" rel="noopener">Abrir en Google Maps</a></p>
+        <p id="tel" style="margin-top:20px"></p>
+      </div>
+    </div>
+  </section>
+  <footer id="foot"></footer>
+</div>
+<nav class="bar">
+  <a class="wa" id="barWa" target="_blank" rel="noopener">WhatsApp</a>
+  <a id="barTel">Llamar</a>
+  <a id="barMap" target="_blank" rel="noopener">Cómo llegar</a>
+</nav>
+
+<script>
+{
+const N=NEGOCIO, T=N.tema, $=id=>document.getElementById(id);
+const precio=p=>'$'+(Number.isInteger(p)?p:p.toFixed(2));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const r=document.documentElement.style;
+r.setProperty('--fondo',T.fondo);r.setProperty('--tinta',T.tinta);r.setProperty('--acento',T.acento);r.setProperty('--suave',T.suave);
+r.setProperty('--fh',`"${T.fuenteTitulo}"`);r.setProperty('--ft',`"${T.fuenteTexto}"`);
+$('fonts').href=`https://fonts.googleapis.com/css2?family=${encodeURIComponent(T.fuenteTitulo)}:wght@700;800&family=${encodeURIComponent(T.fuenteTexto)}:wght@400;600;700&display=swap`;
+const cita=N.tipo==='barberia';
+const wa=msg=>`https://wa.me/${N.whatsapp}?text=${encodeURIComponent(msg)}`;
+$('logo').textContent=N.nombre;$('h1').textContent=N.nombre;$('lema').textContent=N.lema;
+$('cta').textContent=cita?'Reservar cita':'Hacer pedido';
+$('listTitle').textContent=cita?'Servicios y precios':'Menú';
+$('accTitle').textContent=cita?'Reserva tu turno':'Arma tu pedido';
+for(const id of ['dirBtn','dirBtn2','barMap'])$(id).href=N.mapa;
+$('barWa').href=wa(`¡Hola ${N.nombre}! Tengo una pregunta.`);
+$('barTel').href='tel:+'+N.whatsapp;
+$('dir').textContent=N.direccion;
+$('tel').innerHTML=`Teléfono y WhatsApp: <strong>${esc(N.telefono)}</strong>`;
+$('foot').textContent=`© ${new Date().getFullYear()} ${N.nombre} · ${N.pueblo}`;
+
+/* Abierto ahora: hora de Puerto Rico (AST, UTC-4, sin cambio de horario) */
+const dias=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+const pr=new Date(Date.now()+(new Date().getTimezoneOffset()-240)*60000);
+const hm=s=>{const[h,m]=s.split(':').map(Number);return h*60+m};
+const fmt=s=>{let[h,m]=s.split(':').map(Number);const ap=h>=12?'pm':'am';h=h%12||12;return `${h}:${String(m).padStart(2,'0')} ${ap}`};
+const hoy=N.horario[pr.getDay()], ahora=pr.getHours()*60+pr.getMinutes();
+const abierto=hoy&&ahora>=hm(hoy[0])&&ahora<hm(hoy[1]);
+$('status').classList.toggle('on',!!abierto);
+$('status').lastElementChild.textContent=abierto?`Abierto hasta las ${fmt(hoy[1])}`:'Cerrado ahora';
+$('horas').innerHTML=[1,2,3,4,5,6,0].map(d=>{const h=N.horario[d];return `<tr class="${d===pr.getDay()?'today':''}"><td>${dias[d]}</td><td>${h?fmt(h[0])+' a '+fmt(h[1]):'Cerrado'}</td></tr>`}).join('');
+
+$('lista').innerHTML=N.servicios.map(s=>`<div class="item"><b>${esc(s.n)}</b><small>${esc(s.d)}${s.min?' · '+s.min+' min':''}</small><span class="price">${precio(s.p)}</span></div>`).join('');
+
+const form=$('form');
+if(cita){
+  const abiertos=[1,2,3,4,5,6,7,8,9,10,11,12,13,14].map(i=>{const d=new Date(pr);d.setDate(d.getDate()+i-1);return d}).filter(d=>N.horario[d.getDay()]).slice(0,7);
+  form.innerHTML=`<label for="srv">Servicio</label><select id="srv">${N.servicios.map((s,i)=>`<option value="${i}">${esc(s.n)} ($${s.p})</option>`).join('')}</select>
+  <label for="dia">Día</label><select id="dia">${abiertos.map(d=>`<option value="${d.getDay()}">${dias[d.getDay()]} ${d.getDate()}</option>`).join('')}</select>
+  <label for="hora">Hora</label><select id="hora"></select>
+  <label for="nom">Tu nombre</label><input id="nom" autocomplete="name" placeholder="Ej. Carlos">
+  <div class="total"><span>Total</span><span id="tot"></span></div>
+  <a class="btn main" id="send" target="_blank" rel="noopener" style="width:100%">Enviar por WhatsApp</a>`;
+  const horas=()=>{const h=N.horario[+$('dia').value];const out=[];for(let m=hm(h[0]);m<=hm(h[1])-30;m+=30)out.push(`${String(m/60|0).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`);$('hora').innerHTML=out.map(x=>`<option>${fmt(x)}</option>`).join('')};
+  const upd=()=>{const s=N.servicios[+$('srv').value];$('tot').textContent='$'+s.p;const dTxt=$('dia').selectedOptions[0]?.textContent||'';$('send').href=wa(`¡Hola! Quiero reservar: ${s.n} ($${s.p}) el ${dTxt} a las ${$('hora').value}. Nombre: ${$('nom').value||'(sin nombre)'}`)};
+  $('dia').addEventListener('change',()=>{horas();upd()});
+  for(const id of ['srv','hora','nom'])$(id).addEventListener('input',upd);
+  horas();upd();
+}else{
+  const q=N.servicios.map(()=>0);
+  form.innerHTML=N.servicios.map((s,i)=>`<div class="item" style="grid-template-columns:minmax(0,1fr) auto"><span><b>${esc(s.n)}</b><br><small>${precio(s.p)}</small></span><span class="qty"><button type="button" data-i="${i}" data-d="-1" aria-label="Quitar ${esc(s.n)}">−</button><span id="q${i}">0</span><button type="button" data-i="${i}" data-d="1" aria-label="Añadir ${esc(s.n)}">+</button></span></div>`).join('')+`
+  <label for="nom">Tu nombre</label><input id="nom" autocomplete="name" placeholder="Ej. Marisol">
+  <div class="total"><span>Total</span><span id="tot">$0</span></div>
+  <a class="btn main" id="send" target="_blank" rel="noopener" style="width:100%">Enviar pedido por WhatsApp</a>`;
+  const upd=()=>{let t=0;const l=[];q.forEach((n,i)=>{$('q'+i).textContent=n;if(n){t+=n*N.servicios[i].p;l.push(`${n} x ${N.servicios[i].n}`)}});$('tot').textContent='$'+t.toFixed(2).replace('.00','');$('send').href=wa(l.length?`¡Hola! Quiero ordenar:\n${l.join('\n')}\nTotal: $${t.toFixed(2)}\nNombre: ${$('nom').value||'(sin nombre)'}`:`¡Hola ${N.nombre}! Quiero hacer un pedido.`)};
+  form.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const i=+b.dataset.i;q[i]=Math.max(0,q[i]+ +b.dataset.d);upd()});
+  $('nom').addEventListener('input',upd);upd();
+}
+
+/* Dibujo del héroe */
+const art=$('art');
+if(cita){
+  art.innerHTML=`<svg viewBox="0 0 400 400" width="100%" height="100%"><defs><pattern id="st" width="40" height="56" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><rect width="40" height="56" fill="${T.tinta}"/><rect width="40" height="18" fill="${T.acento}"/><rect y="28" width="40" height="10" fill="#2f6fd6"/></pattern><linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient></defs>
+  <circle cx="200" cy="210" r="170" fill="${T.suave}"/>
+  <ellipse cx="200" cy="372" rx="90" ry="12" fill="#000" opacity=".3"/>
+  <rect x="160" y="50" width="80" height="22" rx="8" fill="#c9ccd1"/><rect x="170" y="72" width="60" height="16" fill="#9ea3aa"/>
+  <rect x="166" y="88" width="68" height="236" rx="10" fill="url(#st)"/>
+  <rect x="166" y="88" width="68" height="236" rx="10" fill="url(#gl)"/>
+  <rect x="170" y="324" width="60" height="16" fill="#9ea3aa"/><rect x="156" y="340" width="88" height="24" rx="8" fill="#c9ccd1"/>
+  <g transform="translate(70 120) rotate(-20)"><rect x="0" y="0" width="70" height="16" rx="8" fill="${T.tinta}"/><rect x="58" y="-4" width="60" height="24" rx="4" fill="#c9ccd1"/></g>
+  <g transform="translate(280 250) rotate(25)"><rect width="18" height="90" rx="9" fill="${T.acento}"/><rect x="2" y="-40" width="14" height="44" fill="#d8dbe0"/></g></svg>`;
+}else{
+  art.innerHTML=`<svg viewBox="0 0 400 400" width="100%" height="100%"><circle cx="200" cy="200" r="175" fill="${T.suave}"/><ellipse cx="200" cy="350" rx="150" ry="14" fill="#000" opacity=".25"/>
+  <rect x="60" y="150" width="270" height="180" rx="18" fill="${T.acento}"/><rect x="60" y="150" width="270" height="40" rx="18" fill="#fff" opacity=".18"/>
+  <rect x="90" y="190" width="150" height="80" rx="8" fill="${T.fondo}"/><rect x="100" y="200" width="130" height="10" rx="5" fill="${T.tinta}" opacity=".7"/>
+  <rect x="255" y="200" width="60" height="90" rx="6" fill="#fff" opacity=".9"/><rect x="40" y="120" width="300" height="34" rx="10" fill="${T.tinta}"/>
+  <g fill="${T.acento}">${[0,1,2,3,4,5,6].map(i=>`<path d="M${52+i*42} 154 q21 28 42 0z"/>`).join('')}</g>
+  <circle cx="120" cy="335" r="28" fill="#1b1b1b"/><circle cx="120" cy="335" r="11" fill="#bbb"/><circle cx="280" cy="335" r="28" fill="#1b1b1b"/><circle cx="280" cy="335" r="11" fill="#bbb"/>
+  <g transform="translate(150 70)"><path d="M0 40 L50 40 L60 -10 L-10 -10z" fill="#fff"/><path d="M8 -10 q12 -40 22 0 q10 -40 22 0" stroke="#fff" stroke-width="5" fill="none" opacity=".6"/></g></svg>`;
+}
+}
+</script>
+</body>
+</html>

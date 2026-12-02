@@ -1,0 +1,8 @@
+# Real business data — never commit
+salida/
+cache/
+
+node_modules/
+*.log
+.env
+.env.*

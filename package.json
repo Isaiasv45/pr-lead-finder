@@ -1,0 +1,17 @@
+{
+  "name": "pr-lead-finder",
+  "version": "1.0.0",
+  "description": "Finds Puerto Rico small businesses without a website and generates a personalized demo page, phone screenshot and outreach message for each.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "author": "Isaias Velazquez",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "buscar": "node buscar.mjs --max 30 --fotos --abrir",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "^1.65.2"
+  }
+}
